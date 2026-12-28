@@ -58,6 +58,7 @@ class MainActivity : NodeActivity() {
         appBindings = bindings()
         setupLockManagement(appBindings.lockScreenService(), appBindings.lockScreenEntryPoint())
         enableEdgeToEdge()
+        LingxiDefaults.apply(this)
         setContent {
             MainContent(appBindings)
         }

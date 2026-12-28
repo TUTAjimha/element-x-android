@@ -45,8 +45,10 @@ android {
     defaultConfig {
         applicationId = BuildTimeConfig.APPLICATION_ID
         targetSdk = Versions.TARGET_SDK
-        versionCode = Versions.VERSION_CODE
+        versionCode = Versions.VERSION_CODE + ((findProperty("lingxiRun") as String?)?.toIntOrNull() ?: 0)
         versionName = Versions.VERSION_NAME
+        val lingxiRun = (findProperty("lingxiRun") as String?)?.toIntOrNull() ?: 0
+        buildConfigField("int", "LINGXI_RUN", lingxiRun.toString())
 
         // Used by the activity-alias ".ElementLinksActivity" in AndroidManifest.xml
         manifestPlaceholders["elementLinksEnabled"] = BuildTimeConfig.ELEMENT_LINKS_ENABLED.toString()
