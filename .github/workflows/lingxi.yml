@@ -6,7 +6,7 @@ on:
 permissions:
   contents: write
 env:
-  GRADLE_OPTS: -Dorg.gradle.jvmargs=-Xmx8g -Dfile.encoding=UTF-8
+  GRADLE_OPTS: -Dorg.gradle.jvmargs=-Xmx6g -Dkotlin.daemon.jvm.options=-Xmx2g -Dfile.encoding=UTF-8
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -17,11 +17,11 @@ jobs:
         with:
           free-disk-space: 'true'
       - name: Build Lingxi APK
-        run: ./gradlew :app:assembleFdroidRelease --stacktrace 2>&1 | tee build.log; test ${PIPESTATUS[0]} -eq 0
+        run: ./gradlew :app:assembleFdroidRelease --stacktrace --max-workers=2 2>&1 | tee build.log; test ${PIPESTATUS[0]} -eq 0
       - name: Collect APK
         run: |
           mkdir -p out
-          cp app/build/outputs/apk/fdroid/release/*universal*.apk out/lingxi.apk || cp app/build/outputs/apk/fdroid/release/*arm64*.apk out/lingxi.apk
+          cp app/build/outputs/apk/fdroid/release/*arm64*.apk out/lingxi.apk
           ls -lh out
       - uses: actions/upload-artifact@v4
         with:

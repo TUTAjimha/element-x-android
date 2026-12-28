@@ -78,9 +78,9 @@ android {
 
                 if (!buildingAppBundle) {
                     // Specifies a list of ABIs that Gradle should create APKs for.
-                    include("armeabi-v7a", "x86", "arm64-v8a", "x86_64")
+                    include("arm64-v8a")
                     // Generate a universal APK that includes all ABIs, so user who installs from CI tool can use this one by default.
-                    isUniversalApk = true
+                    isUniversalApk = false
                 }
             }
         }
@@ -136,7 +136,7 @@ android {
             signingConfig = signingConfigs.getByName("debug")
 
             optimization {
-                enable = true
+                enable = false
                 keepRules {
                     // Equivalent of adding `getDefaultProguardFile("proguard-android-optimize.txt")` (this is the default value).
                     includeDefault = true
