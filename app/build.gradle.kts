@@ -57,11 +57,6 @@ android {
         }
         manifestPlaceholders["elementMobileLinkPath"] = elementMobileLinkPath
 
-        // Keep abiFilter for the universalApk
-        ndk {
-            abiFilters += listOf("arm64-v8a")
-        }
-
         // Ref: https://developer.android.com/studio/build/configure-apk-splits.html#configure-abi-split
         splits {
             // Configures multiple APKs based on ABI.
