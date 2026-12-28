@@ -185,7 +185,7 @@ class RustMatrixAuthenticationService(
                 client.login(
                     username = username,
                     password = password,
-                    initialDeviceName = "Element X Android",
+                    initialDeviceName = "灵犀 Android",
                     deviceId = null,
                 )
                 // Ensure that the user is not already logged in with the same account

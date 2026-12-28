@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 灵犀品牌覆盖上游 Element 文案（app 资源优先于库资源）。 -->
+<resources>
+    <string name="screen_onboarding_welcome_title">心有灵犀</string>
+    <string name="screen_onboarding_welcome_message">欢迎使用%1$s，懂你所想，聊你所聊。</string>
+</resources>

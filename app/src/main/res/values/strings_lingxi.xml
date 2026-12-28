@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lingxi branding overrides for upstream Element strings (app resources win over library resources). -->
+<resources>
+    <string name="screen_onboarding_welcome_title">心有灵犀</string>
+    <string name="screen_onboarding_welcome_message">Welcome to %1$s. Know what you mean, chat how you like.</string>
+</resources>
