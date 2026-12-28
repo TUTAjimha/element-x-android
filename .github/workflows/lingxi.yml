@@ -1,0 +1,33 @@
+name: Lingxi APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [ lingxi ]
+permissions:
+  contents: write
+env:
+  GRADLE_OPTS: -Dorg.gradle.jvmargs=-Xmx8g -Dfile.encoding=UTF-8
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: $/.github/actions/setup-build
+        with:
+          free-disk-space: 'true'
+      - name: Build Lingxi APK
+        run: ./gradlew :app:assembleFdroidRelease --stacktrace
+      - name: Collect APK
+        run: |
+          mkdir -p out
+          cp app/build/outputs/apk/fdroid/release/*universal*.apk out/lingxi.apk || cp app/build/outputs/apk/fdroid/release/*arm64*.apk out/lingxi.apk
+          ls -lh out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lingxi-apk
+          path: out/lingxi.apk
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "lingxi-${{ github.run_number }}" out/lingxi.apk --title "灵犀 APK ${{ github.run_number }}" --notes "灵犀安卓包，默认服务器 chat.hkai.me。基于 Element X 开源项目 (AGPL-3.0)。" || gh release upload "lingxi-${{ github.run_number }}" out/lingxi.apk --clobber
