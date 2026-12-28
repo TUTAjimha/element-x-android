@@ -17,7 +17,7 @@ jobs:
         with:
           free-disk-space: 'true'
       - name: Build Lingxi APK
-        run: ./gradlew :app:assembleFdroidRelease --stacktrace
+        run: ./gradlew :app:assembleFdroidRelease --stacktrace 2>&1 | tee build.log; test ${PIPESTATUS[0]} -eq 0
       - name: Collect APK
         run: |
           mkdir -p out
@@ -31,3 +31,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release create "lingxi-${{ github.run_number }}" out/lingxi.apk --title "灵犀 APK ${{ github.run_number }}" --notes "灵犀安卓包，默认服务器 chat.hkai.me。基于 Element X 开源项目 (AGPL-3.0)。" || gh release upload "lingxi-${{ github.run_number }}" out/lingxi.apk --clobber
+
+      - name: Upload log on failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tail -c 200000 build.log > build-tail.log || true
+          gh release create "lingxi-log-${{ github.run_number }}" build-tail.log --title "灵犀构建日志 ${{ github.run_number }}" --notes "build failed" || gh release upload "lingxi-log-${{ github.run_number }}" build-tail.log --clobber
